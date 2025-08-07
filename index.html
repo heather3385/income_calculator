@@ -1,0 +1,73 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>국가장학금 소득구간 계산기</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; line-height: 1.6; }
+        input, select { margin-bottom: 10px; padding: 5px; width: 100%; max-width: 300px; }
+        button { padding: 10px 20px; }
+        .result { margin-top: 20px; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <h1>2025 국가장학금 소득구간 계산기</h1>
+    <p>아래 항목을 입력하면 예상 소득구간을 예측할 수 있어요.</p>
+    <form id="calculator">
+        <label>본인 나이:
+            <input type="number" id="age" min="18" max="40" required>
+        </label><br>
+        <label>학업 상태:
+            <select id="status">
+                <option value="재학생">재학생</option>
+                <option value="복학예정">복학예정</option>
+                <option value="신입생">신입생</option>
+            </select>
+        </label><br>
+        <label>부양자 총 연소득 (원):
+            <input type="number" id="income" required>
+        </label><br>
+        <label>부동산 보유 여부:
+            <select id="property">
+                <option value="Y">예</option>
+                <option value="N">아니오</option>
+            </select>
+        </label><br>
+        <label>자동차 보유 여부:
+            <select id="car">
+                <option value="Y">예</option>
+                <option value="N">아니오</option>
+            </select>
+        </label><br>
+        <label>건강보험료 월 납부액 (원):
+            <input type="number" id="insurance" required>
+        </label><br>
+        <button type="button" onclick="calculate()">소득구간 예측하기</button>
+    </form>
+    <div class="result" id="result"></div>
+
+    <script>
+        function calculate() {
+            const income = parseInt(document.getElementById('income').value);
+            const insurance = parseInt(document.getElementById('insurance').value);
+            const hasProperty = document.getElementById('property').value === 'Y';
+            const hasCar = document.getElementById('car').value === 'Y';
+            
+            let score = income + (insurance * 12);
+            if (hasProperty) score += 20000000;
+            if (hasCar) score += 10000000;
+
+            let resultText = "";
+            if (score < 30000000) resultText = "예상 소득구간: 0~3구간";
+            else if (score < 45000000) resultText = "예상 소득구간: 4구간";
+            else if (score < 60000000) resultText = "예상 소득구간: 5구간";
+            else if (score < 75000000) resultText = "예상 소득구간: 6구간";
+            else resultText = "예상 소득구간: 7구간 이상 (지원 어려움)";
+
+            document.getElementById('result').innerText = resultText + "\n※ 실제 산정 결과와 다를 수 있습니다.";
+        }
+    </script>
+</body>
+</html>
